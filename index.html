@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Spa & Wellness | Luxury Treatments & Booking</title>
+    <meta name="description" content="Experience pure tranquility with our tailored spa treatments. Book your escape to wellness today.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        spa: {
+                            50: '#faf8f5',
+                            100: '#f0ece5',
+                            200: '#e0d8cb',
+                            300: '#cbbfad',
+                            400: '#b5a48e',
+                            500: '#9c8970',
+                            600: '#8a7660',
+                            700: '#726150',
+                            800: '#5e5044',
+                            900: '#4e433a',
+                            950: '#2a231e',
+                        },
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e2eae2',
+                            200: '#c5d5c6',
+                            300: '#9db8a0',
+                            400: '#739678',
+                            500: '#537a59',
+                            600: '#3f6145',
+                            700: '#334e38',
+                            800: '#2b3f2f',
+                            900: '#243528',
+                            950: '#111d15',
+                        },
+                        cream: {
+                            50: '#fefdfb',
+                            100: '#fdf9f3',
+                            200: '#faf2e6',
+                            300: '#f5e8d4',
+                            400: '#edd6b8',
+                            500: '#e4c49c',
+                        },
+                        gold: {
+                            400: '#d4a853',
+                            500: '#c9993a',
+                            600: '#b8872e',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-slower': 'float 10s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(3deg)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%': { opacity: '0.8' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        #page-loader { transition: opacity 0.6s ease, visibility 0.6s ease; }
+        #page-loader.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+        .loader-pulse { animation: loaderPulse 1.5s ease-in-out infinite; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        .modal-overlay { backdrop-filter: blur(8px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hero-text-shadow { text-shadow: 0 2px 40px rgba(42,35,30,0.08); }
+        .deco-line { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #c9993a, transparent); }
+
+        .nav-transparent { background: transparent; box-shadow: none; border-color: transparent; }
+        .nav-solid { background: rgba(254,253,251,0.95); backdrop-filter: blur(20px); box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-color: rgba(224,216,203,0.5); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf8f5; }
+        ::-webkit-scrollbar-thumb { background: #cbbfad; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b5a48e; }
+
+        .service-card-overlay { background: linear-gradient(180deg, transparent 0%, rgba(42,35,30,0.02) 50%, rgba(42,35,30,0.4) 100%); }
+        .testimonial-glow { background: radial-gradient(ellipse at center, rgba(196,153,58,0.06) 0%, transparent 70%); }
+
+        .gallery-item::after { content: ''; position: absolute; inset: 0; background: rgba(42,35,30,0.0); transition: background 0.4s ease; }
+        .gallery-item:hover::after { background: rgba(42,35,30,0.3); }
+
+        .floating-shape { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.12; pointer-events: none; }
+
+        #scroll-progress { transform-origin: left; transition: transform 0.1s linear; }
+
+        .hamburger-line { transition: transform 0.3s ease, opacity 0.3s ease; }
+        .menu-open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-open .hamburger-line:nth-child(2) { opacity: 0; }
+        .menu-open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        .counter-value { font-variant-numeric: tabular-nums; }
+
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.3s ease; }
+        .faq-answer.open { max-height: 300px; }
+        .faq-chevron { transition: transform 0.3s ease; }
+        .faq-open .faq-chevron { transform: rotate(180deg); }
+
+        ::selection { background: #e0d8cb; color: #2a231e; }
+
+        img { opacity: 0; transition: opacity 0.6s ease; }
+        img.loaded { opacity: 1; }
+
+        #mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+        #mobile-menu.open { transform: translateX(0); }
+
+        .fancy-quote::before {
+            content: '"'; font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1;
+            position: absolute; top: -10px; left: 20px; opacity: 0.08; color: currentColor;
+        }
+
+        /* Audio Player Styles */
+        .audio-btn { transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
+        .audio-btn.is-playing { background: linear-gradient(135deg, #537a59, #3f6145); color: white; border-color: #3f6145; box-shadow: 0 0 20px rgba(83,122,89,0.3); }
+        .audio-btn.is-playing:hover { box-shadow: 0 0 30px rgba(83,122,89,0.4); }
+
+        @keyframes soundWave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .sound-bar { width: 3px; border-radius: 3px; background: currentColor; animation: soundWave 1s ease-in-out infinite; }
+        .sound-bar:nth-child(1) { animation-delay: 0s; }
+        .sound-bar:nth-child(2) { animation-delay: 0.15s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.3s; }
+        .sound-bar:nth-child(4) { animation-delay: 0.45s; }
+
+        .volume-slider { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: #e0d8cb; outline: none; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #537a59; cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+        .volume-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #537a59; cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+    </style>
+</head>
+<body class="font-sans text-spa-900 bg-cream-50 antialiased overflow-x-hidden">
+
+    <!-- Page Loader -->
+    <div id="page-loader" class="fixed inset-0 z-[100] bg-cream-50 flex flex-col items-center justify-center gap-6">
+        <div class="relative">
+            <div class="w-16 h-16 rounded-full border-2 border-spa-200 flex items-center justify-center loader-pulse">
+                <i data-lucide="leaf" class="w-7 h-7 text-sage-500"></i>
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <span class="font-serif text-2xl text-spa-800 tracking-wide">Serenity</span>
+            <span class="text-xs text-spa-400 tracking-[0.3em] uppercase">Loading your escape</span>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-[3px] z-[60]">
+        <div id="scroll-progress" class="h-full bg-gradient-to-r from-sage-400 via-gold-400 to-sage-400 rounded-r-full" style="transform: scaleX(0);"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 border-b transition-all duration-500 nav-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 lg:h-24">
+                <a href="#home" class="flex-shrink-0 flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-full bg-sage-500/10 flex items-center justify-center group-hover:bg-sage-500/20 transition-colors">
+                        <i data-lucide="leaf" class="h-5 w-5 text-sage-600"></i>
+                    </div>
+                    <span class="font-serif font-semibold text-2xl text-spa-900 tracking-wide">Serenity</span>
+                </a>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link px-4 py-2 text-spa-500 hover:text-spa-900 transition-colors font-medium text-sm tracking-wide relative group">Home<span class="absolute bottom-0 left-4 right-4 h-[2px] bg-gold-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span></a>
+                    <a href="#services" class="nav-link px-4 py-2 text-spa-500 hover:text-spa-900 transition-colors font-medium text-sm tracking-wide relative group">Services<span class="absolute bottom-0 left-4 right-4 h-[2px] bg-gold-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span></a>
+                    <a href="#experience" class="nav-link px-4 py-2 text-spa-500 hover:text-spa-900 transition-colors font-medium text-sm tracking-wide relative group">Experience<span class="absolute bottom-0 left-4 right-4 h-[2px] bg-gold-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span></a>
+                    <a href="#gallery" class="nav-link px-4 py-2 text-spa-500 hover:text-spa-900 transition-colors font-medium text-sm tracking-wide relative group">Gallery<span class="absolute bottom-0 left-4 right-4 h-[2px] bg-gold-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span></a>
+                    <a href="#faq" class="nav-link px-4 py-2 text-spa-500 hover:text-spa-900 transition-colors font-medium text-sm tracking-wide relative group">FAQ<span class="absolute bottom-0 left-4 right-4 h-[2px] bg-gold-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span></a>
+                </div>
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="tel:+1234567890" class="text-spa-500 hover:text-spa-800 transition-colors p-2 rounded-full hover:bg-spa-100">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#services" class="bg-spa-900 hover:bg-spa-950 text-cream-50 px-7 py-2.5 rounded-full font-medium text-sm transition-all shadow-lg shadow-spa-900/20 hover:shadow-spa-900/30 tracking-wide">Book Now</a>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-spa-100 transition-colors" aria-label="Menu">
+                    <div class="w-6 h-6 flex flex-col justify-center items-center gap-[6px]">
+                        <span class="hamburger-line w-6 h-[2px] bg-spa-800 block rounded-full"></span>
+                        <span class="hamburger-line w-6 h-[2px] bg-spa-800 block rounded-full"></span>
+                        <span class="hamburger-line w-4 h-[2px] bg-spa-800 block rounded-full ml-auto"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full max-w-sm bg-cream-50 z-[55] shadow-2xl flex flex-col">
+        <div class="p-6 flex justify-between items-center border-b border-spa-100">
+            <span class="font-serif text-xl text-spa-900">Menu</span>
+            <button id="close-mobile-menu" class="p-2 rounded-full hover:bg-spa-100 transition-colors"><i data-lucide="x" class="w-6 h-6 text-spa-700"></i></button>
+        </div>
+        <div class="flex-1 p-6 flex flex-col gap-2">
+            <a href="#home" class="mobile-nav-link text-spa-700 hover:text-spa-900 hover:bg-spa-100 px-4 py-3 rounded-xl text-lg font-medium transition-colors">Home</a>
+            <a href="#services" class="mobile-nav-link text-spa-700 hover:text-spa-900 hover:bg-spa-100 px-4 py-3 rounded-xl text-lg font-medium transition-colors">Services</a>
+            <a href="#experience" class="mobile-nav-link text-spa-700 hover:text-spa-900 hover:bg-spa-100 px-4 py-3 rounded-xl text-lg font-medium transition-colors">Experience</a>
+            <a href="#gallery" class="mobile-nav-link text-spa-700 hover:text-spa-900 hover:bg-spa-100 px-4 py-3 rounded-xl text-lg font-medium transition-colors">Gallery</a>
+            <a href="#faq" class="mobile-nav-link text-spa-700 hover:text-spa-900 hover:bg-spa-100 px-4 py-3 rounded-xl text-lg font-medium transition-colors">FAQ</a>
+            <div class="mt-auto pt-6 border-t border-spa-100">
+                <a href="#services" class="mobile-nav-link block w-full bg-spa-900 hover:bg-spa-950 text-cream-50 text-center px-6 py-4 rounded-2xl font-medium transition-colors">Book Your Treatment</a>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-spa-950/30 z-[54] hidden backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" alt="Spa Background" class="w-full h-full object-cover" onload="this.classList.add('loaded')">
+            <div class="absolute inset-0 bg-gradient-to-r from-cream-50 via-cream-50/85 to-cream-50/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-cream-50 via-transparent to-cream-50/30"></div>
+        </div>
+        <div class="floating-shape w-72 h-72 bg-sage-300 top-20 right-1/4 animate-float-slow"></div>
+        <div class="floating-shape w-96 h-96 bg-gold-400 bottom-10 right-10 animate-float-slower"></div>
+        <div class="floating-shape w-48 h-48 bg-spa-300 top-1/3 left-10 animate-float"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-32 pb-20">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="max-w-xl">
+                    <div class="flex items-center gap-3 mb-8 reveal">
+                        <div class="deco-line"></div>
+                        <span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Luxury Spa & Wellness</span>
+                    </div>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold text-spa-950 leading-[1.05] mb-8 hero-text-shadow reveal stagger-1">
+                        Where <em class="font-display italic font-normal text-sage-600">tranquility</em> meets transformation
+                    </h1>
+                    <p class="text-lg text-spa-500 mb-10 leading-relaxed max-w-md reveal stagger-2">
+                        Surrender to an extraordinary journey of renewal. Our bespoke treatments blend ancient wisdom with modern luxury for an experience that transcends the ordinary.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 reveal stagger-3">
+                        <a href="#services" class="group bg-spa-900 hover:bg-spa-950 text-cream-50 text-center px-8 py-4 rounded-full font-medium transition-all shadow-xl shadow-spa-900/20 hover:shadow-spa-900/30 flex items-center justify-center gap-3">
+                            Explore Treatments <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#experience" class="group text-spa-700 hover:text-spa-900 text-center px-8 py-4 rounded-full font-medium transition-all border border-spa-200 hover:border-spa-300 hover:bg-white/50 flex items-center justify-center gap-3 backdrop-blur-sm">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i> Our Story
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 mt-14 reveal stagger-4">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-cream-50 object-cover" onload="this.classList.add('loaded')" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-cream-50 object-cover" onload="this.classList.add('loaded')" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-cream-50 object-cover" onload="this.classList.add('loaded')" alt="Client">
+                            <div class="w-10 h-10 rounded-full border-2 border-cream-50 bg-sage-100 flex items-center justify-center text-xs font-bold text-sage-700">2k+</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 text-gold-500 mb-0.5">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-xs text-spa-400">Trusted by 2,000+ clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative reveal-right stagger-2">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-br from-sage-200/30 to-spa-200/30 rounded-[2rem] rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=800&auto=format&fit=crop" alt="Spa Treatment" class="relative rounded-[2rem] shadow-2xl w-full h-[500px] object-cover" onload="this.classList.add('loaded')">
+                        <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-xl rounded-2xl p-5 shadow-xl border border-spa-100 animate-float-slow">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-sage-100 flex items-center justify-center"><i data-lucide="calendar-check" class="w-6 h-6 text-sage-600"></i></div>
+                                <div>
+                                    <p class="text-xs text-spa-400 font-medium">Next Available</p>
+                                    <p class="text-sm font-bold text-spa-900">Today, 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-white/90 backdrop-blur-xl rounded-2xl py-3 px-5 shadow-xl border border-spa-100 animate-float">
+                            <div class="flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-gold-500"></i><span class="text-sm font-bold text-spa-900">Top Rated</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 reveal stagger-5">
+            <span class="text-xs text-spa-400 tracking-widest uppercase">Scroll</span>
+            <div class="w-6 h-10 rounded-full border-2 border-spa-300 flex justify-center pt-2"><div class="w-1.5 h-3 rounded-full bg-spa-400 animate-bounce"></div></div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="relative py-16 bg-white border-y border-spa-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="text-center reveal stagger-1"><p class="font-serif text-4xl md:text-5xl font-bold text-spa-900 counter-value" data-target="12">0</p><p class="text-spa-400 text-sm mt-2 font-medium tracking-wide">Years of Excellence</p></div>
+                <div class="text-center reveal stagger-2"><p class="font-serif text-4xl md:text-5xl font-bold text-spa-900 counter-value" data-target="2000">0</p><p class="text-spa-400 text-sm mt-2 font-medium tracking-wide">Happy Clients</p></div>
+                <div class="text-center reveal stagger-3"><p class="font-serif text-4xl md:text-5xl font-bold text-spa-900 counter-value" data-target="15">0</p><p class="text-spa-400 text-sm mt-2 font-medium tracking-wide">Expert Therapists</p></div>
+                <div class="text-center reveal stagger-4"><p class="font-serif text-4xl md:text-5xl font-bold text-spa-900 counter-value" data-target="98">0</p><p class="text-spa-400 text-sm mt-2 font-medium tracking-wide">Satisfaction Rate %</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 bg-cream-50 relative overflow-hidden">
+        <div class="floating-shape w-80 h-80 bg-sage-200 -top-20 -right-20 animate-float-slower"></div>
+        <div class="floating-shape w-64 h-64 bg-spa-200 bottom-20 -left-20 animate-float-slow"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <div class="flex items-center justify-center gap-3 mb-6 reveal"><div class="deco-line"></div><span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Our Treatments</span><div class="deco-line"></div></div>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-spa-950 mb-6 reveal stagger-1">Curated for your <em class="font-display italic font-normal text-sage-600">wellbeing</em></h2>
+                <p class="text-spa-400 text-lg leading-relaxed reveal stagger-2">Each treatment is thoughtfully designed to nurture your body, calm your mind, and restore your inner balance.</p>
+            </div>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Experience / About Section -->
+    <section id="experience" class="py-24 md:py-32 bg-spa-950 text-cream-50 relative overflow-hidden">
+        <div class="floating-shape w-96 h-96 bg-sage-800 top-0 right-0 animate-float-slower opacity-20"></div>
+        <div class="floating-shape w-64 h-64 bg-gold-400 bottom-0 left-1/4 animate-float opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="relative reveal-left">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=600&auto=format&fit=crop" alt="Spa Treatment" class="rounded-2xl h-64 w-full object-cover" onload="this.classList.add('loaded')">
+                            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=600&auto=format&fit=crop" alt="Hot Stones" class="rounded-2xl h-48 w-full object-cover" onload="this.classList.add('loaded')">
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=600&auto=format&fit=crop" alt="Facial" class="rounded-2xl h-48 w-full object-cover" onload="this.classList.add('loaded')">
+                            <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?q=80&w=600&auto=format&fit=crop" alt="Couples" class="rounded-2xl h-64 w-full object-cover" onload="this.classList.add('loaded')">
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold-500 text-spa-950 rounded-full w-28 h-28 flex flex-col items-center justify-center shadow-2xl animate-pulse-soft">
+                        <span class="font-serif text-2xl font-bold leading-none">12</span><span class="text-[10px] font-bold tracking-wider uppercase">Years</span>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="flex items-center gap-3 mb-6"><div class="deco-line"></div><span class="text-gold-400 font-semibold tracking-[0.2em] uppercase text-xs">The Serenity Experience</span></div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-cream-50 mb-8 leading-tight">A sanctuary crafted for <em class="font-display italic font-normal text-sage-300">absolute</em> renewal</h2>
+                    <p class="text-spa-300 text-lg leading-relaxed mb-10">Since 2012, Serenity has been the destination for those seeking more than just a treatment — we offer a complete transformation of mind, body, and spirit. Every detail, from our organic products to our expert therapists, is curated with your wellbeing at heart.</p>
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-14 h-14 rounded-2xl bg-sage-900/50 border border-sage-700/30 flex items-center justify-center flex-shrink-0 group-hover:bg-sage-800/50 transition-colors"><i data-lucide="droplets" class="w-6 h-6 text-sage-400"></i></div>
+                            <div><h4 class="font-serif text-lg font-semibold text-cream-50 mb-1">Organic & Natural</h4><p class="text-spa-400 leading-relaxed">100% premium organic products, ethically sourced and crafted for your skin's needs.</p></div>
+                        </div>
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-14 h-14 rounded-2xl bg-sage-900/50 border border-sage-700/30 flex items-center justify-center flex-shrink-0 group-hover:bg-sage-800/50 transition-colors"><i data-lucide="heart-handshake" class="w-6 h-6 text-sage-400"></i></div>
+                            <div><h4 class="font-serif text-lg font-semibold text-cream-50 mb-1">Personalized Care</h4><p class="text-spa-400 leading-relaxed">Every treatment is tailored to your unique needs through detailed consultation.</p></div>
+                        </div>
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-14 h-14 rounded-2xl bg-sage-900/50 border border-sage-700/30 flex items-center justify-center flex-shrink-0 group-hover:bg-sage-800/50 transition-colors"><i data-lucide="shield-check" class="w-6 h-6 text-sage-400"></i></div>
+                            <div><h4 class="font-serif text-lg font-semibold text-cream-50 mb-1">Certified Excellence</h4><p class="text-spa-400 leading-relaxed">Our therapists hold internationally recognized certifications and ongoing training.</p></div>
+                        </div>
+                    </div>
+                    <a href="#services" class="inline-flex items-center gap-3 bg-cream-50 text-spa-900 px-8 py-4 rounded-full font-medium hover:bg-white transition-colors shadow-xl group">Start Your Journey <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="py-24 md:py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <div class="flex items-center justify-center gap-3 mb-6 reveal"><div class="deco-line"></div><span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Simple & Seamless</span><div class="deco-line"></div></div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-spa-950 mb-6 reveal stagger-1">Book in <em class="font-display italic font-normal text-sage-600">three</em> easy steps</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+                <div class="hidden md:block absolute top-16 left-[20%] right-[20%] h-[2px] bg-gradient-to-r from-spa-200 via-sage-200 to-spa-200"></div>
+                <div class="text-center relative reveal stagger-1"><div class="w-16 h-16 mx-auto rounded-full bg-sage-50 border-2 border-sage-200 flex items-center justify-center mb-6 relative z-10"><span class="font-serif text-2xl font-bold text-sage-600">1</span></div><h3 class="font-serif text-xl font-bold text-spa-900 mb-3">Choose Your Treatment</h3><p class="text-spa-400 leading-relaxed max-w-xs mx-auto">Browse our curated menu of luxurious spa treatments and select what speaks to you.</p></div>
+                <div class="text-center relative reveal stagger-2"><div class="w-16 h-16 mx-auto rounded-full bg-sage-50 border-2 border-sage-200 flex items-center justify-center mb-6 relative z-10"><span class="font-serif text-2xl font-bold text-sage-600">2</span></div><h3 class="font-serif text-xl font-bold text-spa-900 mb-3">Pick Date & Time</h3><p class="text-spa-400 leading-relaxed max-w-xs mx-auto">Select your preferred schedule and share any special requirements you might have.</p></div>
+                <div class="text-center relative reveal stagger-3"><div class="w-16 h-16 mx-auto rounded-full bg-sage-50 border-2 border-sage-200 flex items-center justify-center mb-6 relative z-10"><span class="font-serif text-2xl font-bold text-sage-600">3</span></div><h3 class="font-serif text-xl font-bold text-spa-900 mb-3">Confirm via WhatsApp</h3><p class="text-spa-400 leading-relaxed max-w-xs mx-auto">Instantly connect with us on WhatsApp to finalize your booking. That's it!</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 md:py-32 bg-cream-100 relative overflow-hidden">
+        <div class="testimonial-glow absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <div class="flex items-center justify-center gap-3 mb-6 reveal"><div class="deco-line"></div><span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Client Love</span><div class="deco-line"></div></div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-spa-950 mb-6 reveal stagger-1">Stories of <em class="font-display italic font-normal text-sage-600">transformation</em></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-spa-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 relative fancy-quote reveal stagger-1">
+                    <div class="flex text-gold-400 mb-5 gap-0.5"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-spa-600 mb-8 leading-relaxed text-[15px]">"An absolutely transformative experience. The Swedish massage dissolved every ounce of tension. From the moment I walked in, the atmosphere was pure magic."</p>
+                    <div class="flex items-center gap-4 pt-6 border-t border-spa-100">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full object-cover" onload="this.classList.add('loaded')" alt="Sarah">
+                        <div><p class="font-semibold text-spa-900">Sarah Johnson</p><p class="text-xs text-spa-400">Wellness Enthusiast</p></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-spa-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 relative fancy-quote reveal stagger-2 md:translate-y-4">
+                    <div class="flex text-gold-400 mb-5 gap-0.5"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-spa-600 mb-8 leading-relaxed text-[15px]">"The hot stone therapy was genuinely life-changing. The therapists here are incredibly skilled and intuitive. WhatsApp booking made everything so easy!"</p>
+                    <div class="flex items-center gap-4 pt-6 border-t border-spa-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full object-cover" onload="this.classList.add('loaded')" alt="Michael">
+                        <div><p class="font-semibold text-spa-900">Michael Torres</p><p class="text-xs text-spa-400">Frequent Visitor</p></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-spa-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 relative fancy-quote reveal stagger-3">
+                    <div class="flex text-gold-400 mb-5 gap-0.5"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-spa-600 mb-8 leading-relaxed text-[15px]">"Our Couples Retreat was the highlight of our anniversary. The champagne, the twin massages, the facials — everything was perfection."</p>
+                    <div class="flex items-center gap-4 pt-6 border-t border-spa-100">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" class="w-12 h-12 rounded-full object-cover" onload="this.classList.add('loaded')" alt="Emily">
+                        <div><p class="font-semibold text-spa-900">Emily Reeves</p><p class="text-xs text-spa-400">Couple's Retreat Client</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 md:py-32 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="flex items-center justify-center gap-3 mb-6 reveal"><div class="deco-line"></div><span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Visual Journey</span><div class="deco-line"></div></div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-spa-950 mb-6 reveal stagger-1">Step inside our <em class="font-display italic font-normal text-sage-600">sanctuary</em></h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal-scale stagger-2">
+                <div class="gallery-item relative rounded-2xl overflow-hidden group col-span-2 row-span-2 cursor-pointer"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop" alt="Spa" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[300px]" onload="this.classList.add('loaded')"><div class="absolute inset-0 flex items-end p-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><span class="text-white font-serif text-lg font-semibold">Our Main Suite</span></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden group cursor-pointer"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=400&auto=format&fit=crop" alt="Oils" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[140px]" onload="this.classList.add('loaded')"><div class="absolute inset-0 flex items-end p-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><span class="text-white font-serif text-sm">Essential Oils</span></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden group cursor-pointer"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=400&auto=format&fit=crop" alt="Room" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[140px]" onload="this.classList.add('loaded')"><div class="absolute inset-0 flex items-end p-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><span class="text-white font-serif text-sm">Relaxation Room</span></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden group cursor-pointer"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=400&auto=format&fit=crop" alt="Massage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[140px]" onload="this.classList.add('loaded')"><div class="absolute inset-0 flex items-end p-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><span class="text-white font-serif text-sm">Deep Tissue</span></div></div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden group cursor-pointer"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=400&auto=format&fit=crop" alt="Products" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[140px]" onload="this.classList.add('loaded')"><div class="absolute inset-0 flex items-end p-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><span class="text-white font-serif text-sm">Natural Products</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 md:py-32 bg-cream-50 relative">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center gap-3 mb-6 reveal"><div class="deco-line"></div><span class="text-gold-600 font-semibold tracking-[0.2em] uppercase text-xs">Questions</span><div class="deco-line"></div></div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-spa-950 mb-6 reveal stagger-1">Frequently <em class="font-display italic font-normal text-sage-600">asked</em></h2>
+            </div>
+            <div class="space-y-4 reveal stagger-2" id="faq-container"></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 md:py-32 bg-sage-700 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover" onload="this.classList.add('loaded')" alt=""></div>
+        <div class="floating-shape w-80 h-80 bg-sage-400 top-0 right-0 animate-float-slow opacity-20"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal"><i data-lucide="sparkles" class="w-10 h-10 text-sage-200 mx-auto mb-8 opacity-60"></i></div>
+            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight reveal stagger-1">Ready to begin your <em class="font-display italic font-normal text-sage-200">journey</em>?</h2>
+            <p class="text-sage-200 text-lg mb-10 max-w-2xl mx-auto leading-relaxed reveal stagger-2">Book your treatment today and discover why thousands choose Serenity as their sanctuary for renewal and relaxation.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal stagger-3">
+                <a href="#services" class="group bg-white text-sage-800 px-10 py-4 rounded-full font-semibold transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 hover:bg-cream-50">Book a Treatment <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i></a>
+                <a id="cta-whatsapp" href="#" target="_blank" class="group bg-[#25D366] hover:bg-[#20bd5a] text-white px-10 py-4 rounded-full font-semibold transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3"><i data-lucide="message-circle" class="w-5 h-5"></i> Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-spa-950 text-spa-300 relative overflow-hidden">
+        <div class="h-[2px] bg-gradient-to-r from-transparent via-spa-700 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2.5 mb-6"><div class="w-9 h-9 rounded-full bg-sage-900/50 flex items-center justify-center"><i data-lucide="leaf" class="h-5 w-5 text-sage-400"></i></div><span class="font-serif font-semibold text-2xl text-cream-50 tracking-wide">Serenity</span></div>
+                    <p class="text-spa-400 leading-relaxed mb-6 text-sm">Your sanctuary for wellness, relaxation, and renewal. Experience luxury treatments crafted with love and expertise.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-spa-800 hover:bg-spa-700 flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4 text-spa-300"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-spa-800 hover:bg-spa-700 flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4 text-spa-300"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-spa-800 hover:bg-spa-700 flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-4 h-4 text-spa-300"></i></a>
+                    </div>
+                </div>
+                <div><h4 class="font-serif text-cream-50 font-semibold text-lg mb-6">Quick Links</h4><ul class="space-y-3 text-sm"><li><a href="#home" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Home</a></li><li><a href="#services" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Services</a></li><li><a href="#experience" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>About Us</a></li><li><a href="#gallery" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>Gallery</a></li><li><a href="#faq" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>FAQ</a></li></ul></div>
+                <div><h4 class="font-serif text-cream-50 font-semibold text-lg mb-6">Treatments</h4><ul class="space-y-3 text-sm" id="footer-services"></ul></div>
+                <div><h4 class="font-serif text-cream-50 font-semibold text-lg mb-6">Contact Us</h4><ul class="space-y-4 text-sm"><li class="flex items-start gap-3"><i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-shrink-0 text-sage-500"></i><span>123 Tranquility Lane,<br>Wellness District, CA 90210</span></li><li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 flex-shrink-0 text-sage-500"></i><a href="tel:+1234567890" class="hover:text-cream-50 transition-colors">+1 (234) 567-890</a></li><li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 flex-shrink-0 text-sage-500"></i><a href="mailto:hello@serenity.spa" class="hover:text-cream-50 transition-colors">hello@serenity.spa</a></li><li class="flex items-center gap-3"><i data-lucide="clock" class="w-4 h-4 flex-shrink-0 text-sage-500"></i><span>Mon–Sun: 9AM – 9PM</span></li></ul></div>
+            </div>
+            <div class="py-6 border-t border-spa-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-spa-500">
+                <p>© <span id="year"></span> Serenity Spa & Wellness. All rights reserved.</p>
+                <div class="flex gap-6"><a href="#" class="hover:text-cream-50 transition-colors">Privacy Policy</a><a href="#" class="hover:text-cream-50 transition-colors">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-24 right-6 bg-white text-spa-700 p-3 rounded-full shadow-xl border border-spa-100 hover:shadow-2xl hover:scale-110 transition-all z-40 opacity-0 pointer-events-none translate-y-4" aria-label="Back to top">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Floating WhatsApp -->
+    <a id="floating-wa" href="#" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:shadow-[#25D366]/40 hover:scale-110 transition-all z-40 flex items-center justify-center group">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <span class="absolute right-full mr-3 bg-white text-spa-800 text-sm font-medium py-2 px-4 rounded-2xl shadow-xl opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap pointer-events-none border border-spa-100 group-hover:translate-x-0 translate-x-2">Chat with us ✨</span>
+        <span class="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20"></span>
+    </a>
+
+    <!-- ========================================== -->
+    <!-- ENHANCED AUDIO PLAYER — Fixed Bottom Left  -->
+    <!-- ========================================== -->
+    <div id="audio-player-widget" class="fixed bottom-6 left-6 z-40 flex items-end gap-3">
+        <!-- Main Toggle Button -->
+        <button id="audio-toggle" class="audio-btn bg-white/95 backdrop-blur-xl text-spa-600 p-3.5 rounded-full shadow-xl border border-spa-200 hover:shadow-2xl hover:scale-105 flex items-center justify-center relative" aria-label="Toggle ambient music" title="Toggle ambient music">
+            <!-- Muted State Icon -->
+            <div id="audio-icon-off" class="flex items-center justify-center">
+                <i data-lucide="volume-x" class="w-5 h-5"></i>
+            </div>
+            <!-- Playing State Icon — Animated Sound Bars -->
+            <div id="audio-icon-on" class="hidden flex items-center justify-center gap-[3px] w-5 h-5">
+                <span class="sound-bar" style="height:8px;"></span>
+                <span class="sound-bar" style="height:14px;"></span>
+                <span class="sound-bar" style="height:6px;"></span>
+                <span class="sound-bar" style="height:12px;"></span>
+            </div>
+        </button>
+
+        <!-- Expandable Volume & Info Panel -->
+        <div id="audio-panel" class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-spa-200 overflow-hidden transition-all duration-400 ease-out opacity-0 scale-95 origin-bottom-left pointer-events-none max-w-0 max-h-0">
+            <div class="p-4 min-w-[220px]">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-sage-100 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="music" class="w-4 h-4 text-sage-600"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-spa-800 truncate">Ambient Spa</p>
+                        <p class="text-[10px] text-spa-400 truncate">Calming nature sounds</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i data-lucide="volume-1" class="w-3.5 h-3.5 text-spa-400 flex-shrink-0"></i>
+                    <input id="volume-slider" type="range" min="0" max="100" value="25" class="volume-slider flex-1 cursor-pointer" aria-label="Volume">
+                    <span id="volume-label" class="text-[10px] text-spa-400 font-bold w-7 text-right">25%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element — Relaxing Ambient Track -->
+    <audio id="spa-audio" loop preload="auto">
+        <!-- Soft calming ambient piano & nature -->
+        <source src="https://cdn.pixabay.com/audio/2024/09/24/audio_d7d5576e1e.mp3" type="audio/mpeg">
+        <!-- Fallback: Gentle ambient atmosphere -->
+        <source src="https://cdn.pixabay.com/audio/2022/03/24/audio_40e4bab745.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="modal-backdrop" class="absolute inset-0 bg-spa-950/50 modal-overlay"></div>
+        <div id="modal-panel" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col max-h-[90vh]">
+            <div class="px-6 sm:px-8 py-6 border-b border-spa-100 flex justify-between items-center bg-gradient-to-r from-cream-50 to-sage-50/30">
+                <div><h3 class="font-serif text-2xl font-bold text-spa-900">Book Your Session</h3><p class="text-sm text-spa-400 mt-1">Fill in your details below</p></div>
+                <button id="close-modal" class="text-spa-400 hover:text-spa-700 transition-colors p-2 rounded-full hover:bg-spa-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto hide-scrollbar flex-1">
+                <div class="bg-gradient-to-r from-sage-50 to-cream-100 rounded-2xl p-5 mb-8 border border-sage-200/50 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center flex-shrink-0 border border-sage-100"><i data-lucide="sparkles" class="w-6 h-6 text-sage-500"></i></div>
+                    <div class="flex-1 min-w-0"><p id="selected-service-name" class="font-serif font-bold text-spa-900 text-lg truncate">Service Name</p><p id="selected-service-price" class="text-sm text-sage-600 font-medium">$0 • 0 min</p></div>
+                    <span class="flex-shrink-0 inline-flex items-center gap-1 text-xs font-bold text-sage-700 bg-sage-100 px-3 py-1 rounded-full"><i data-lucide="check-circle" class="w-3 h-3"></i>Selected</span>
+                </div>
+                <form id="booking-form" class="space-y-6">
+                    <input type="hidden" id="service-id" name="serviceId">
+                    <div>
+                        <label for="name" class="block text-sm font-semibold text-spa-700 mb-2">Full Name</label>
+                        <div class="relative"><i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-spa-300"></i><input type="text" id="name" required class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-spa-200 focus:border-sage-400 focus:ring-4 focus:ring-sage-100 outline-none transition-all bg-white text-spa-800 placeholder:text-spa-300" placeholder="Enter your full name"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label for="date" class="block text-sm font-semibold text-spa-700 mb-2">Date</label><input type="date" id="date" required class="w-full px-4 py-3.5 rounded-xl border border-spa-200 focus:border-sage-400 focus:ring-4 focus:ring-sage-100 outline-none transition-all text-spa-600 bg-white"></div>
+                        <div><label for="time" class="block text-sm font-semibold text-spa-700 mb-2">Time</label><input type="time" id="time" required class="w-full px-4 py-3.5 rounded-xl border border-spa-200 focus:border-sage-400 focus:ring-4 focus:ring-sage-100 outline-none transition-all text-spa-600 bg-white"></div>
+                    </div>
+                    <div>
+                        <label for="notes" class="block text-sm font-semibold text-spa-700 mb-2">Special Requests <span class="text-spa-300 font-normal">(Optional)</span></label>
+                        <textarea id="notes" rows="3" class="w-full px-4 py-3.5 rounded-xl border border-spa-200 focus:border-sage-400 focus:ring-4 focus:ring-sage-100 outline-none transition-all resize-none text-spa-800 placeholder:text-spa-300 bg-white" placeholder="Allergies, focus areas, or preferences..."></textarea>
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white px-6 py-4 rounded-2xl font-semibold transition-all shadow-lg shadow-green-200 hover:shadow-green-300 flex items-center justify-center gap-3 text-[17px] active:scale-[0.98]"><i data-lucide="message-circle" class="w-5 h-5"></i>Confirm via WhatsApp</button>
+                        <p class="text-center text-xs text-spa-400 mt-4 flex items-center justify-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Secure — redirects to WhatsApp to confirm</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION
+        // ==========================================
+        const APP_CONFIG = {
+            whatsappNumber: "+251951789952",
+            companyName: "Serenity Spa",
+        };
+
+        const SPA_SERVICES = [
+            { id: "swedish-massage", name: "Swedish Massage", duration: "60 Min", price: "$80", description: "A gentle, relaxing full-body massage that improves circulation and relieves muscle tension using long, flowing strokes.", image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop", tag: "Popular" },
+            { id: "deep-tissue", name: "Deep Tissue Massage", duration: "90 Min", price: "$110", description: "Focuses on the deepest layers of muscle tissue to release chronic tension, knots, and adhesions for lasting relief.", image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=800&auto=format&fit=crop", tag: "Therapeutic" },
+            { id: "aroma-facial", name: "Aromatherapy Facial", duration: "45 Min", price: "$65", description: "A purifying and deeply hydrating facial treatment using custom essential oil blends tailored to your skin type.", image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop", tag: "Glow" },
+            { id: "hot-stone", name: "Hot Stone Therapy", duration: "75 Min", price: "$95", description: "Smooth, heated volcanic stones placed on key energy points to melt tension, ease stiffness, and restore flow.", image: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=800&auto=format&fit=crop", tag: "Signature" },
+            { id: "couples-retreat", name: "Couples Spa Retreat", duration: "120 Min", price: "$200", description: "Share pure relaxation together — includes side-by-side massages, facials, and complimentary champagne.", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?q=80&w=800&auto=format&fit=crop", tag: "Romance" },
+            { id: "mani-pedi", name: "Deluxe Mani & Pedi", duration: "60 Min", price: "$50", description: "Complete luxury nail care with exfoliation, deep hydration, cuticle care, and flawless polish application.", image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop", tag: "Beauty" }
+        ];
+
+        const FAQ_DATA = [
+            { q: "How do I book a treatment?", a: "Simply browse our services, click 'Book This Treatment', fill in your details, and you'll be connected directly to our WhatsApp for instant confirmation. It takes less than 2 minutes!" },
+            { q: "What should I do before my appointment?", a: "We recommend arriving 15 minutes early to enjoy our relaxation lounge. Avoid heavy meals 1 hour before your treatment. Communicate any health conditions or preferences to your therapist." },
+            { q: "Are your products organic and natural?", a: "Yes! We exclusively use premium organic, vegan, and cruelty-free products. All ingredients are ethically sourced and selected for their therapeutic properties." },
+            { q: "What is your cancellation policy?", a: "We offer free cancellation up to 24 hours before your appointment. Cancellations within 24 hours may incur a 50% fee. No-shows are charged in full." },
+            { q: "Do you offer gift cards or packages?", a: "Absolutely! We offer beautifully packaged gift cards in any denomination and special seasonal packages. Contact us via WhatsApp to learn about current offerings." },
+            { q: "Is parking available?", a: "Yes, we provide complimentary valet parking for all guests. There is also ample free parking in our dedicated lot adjacent to the spa entrance." }
+        ];
+
+        // ==========================================
+        // INIT
+        // ==========================================
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('date').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        // ==========================================
+        // PAGE LOADER
+        // ==========================================
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('page-loader').classList.add('loaded'), 800);
+        });
+
+        // ==========================================
+        // RENDER SERVICES
+        // ==========================================
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = '';
+            const tagColors = { 'Popular':'bg-gold-400 text-spa-950','Therapeutic':'bg-sage-500 text-white','Glow':'bg-pink-400 text-white','Signature':'bg-spa-700 text-cream-50','Romance':'bg-rose-400 text-white','Beauty':'bg-purple-400 text-white' };
+            SPA_SERVICES.forEach((s, i) => {
+                const card = document.createElement('div');
+                card.className = `reveal stagger-${Math.min(i+1,6)}`;
+                card.innerHTML = `
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-spa-100 group flex flex-col h-full">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="${s.image}" alt="${s.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onload="this.classList.add('loaded')">
+                            <div class="absolute inset-0 service-card-overlay"></div>
+                            <div class="absolute top-4 left-4"><span class="inline-block ${tagColors[s.tag]||'bg-spa-600 text-white'} text-xs font-bold px-3 py-1 rounded-full tracking-wide shadow-sm">${s.tag}</span></div>
+                            <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold text-spa-900 shadow-sm">${s.price}</div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-white/90 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0"><i data-lucide="clock" class="w-4 h-4"></i>${s.duration} session</div>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-serif text-[22px] font-bold text-spa-900 mb-2 group-hover:text-sage-700 transition-colors">${s.name}</h3>
+                            <p class="text-spa-400 mb-6 flex-grow leading-relaxed text-[15px]">${s.description}</p>
+                            <button onclick="openBookingModal('${s.id}')" class="w-full bg-spa-900 hover:bg-spa-950 text-cream-50 py-3.5 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-lg group/btn active:scale-[0.98]">Book This Treatment <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i></button>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // RENDER FAQ
+        // ==========================================
+        function renderFAQ() {
+            const c = document.getElementById('faq-container');
+            FAQ_DATA.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'bg-white rounded-2xl border border-spa-100 overflow-hidden shadow-sm hover:shadow-md transition-shadow';
+                el.innerHTML = `<button class="faq-toggle w-full flex items-center justify-between p-6 text-left gap-4" aria-expanded="false"><span class="font-serif text-lg font-semibold text-spa-900 leading-snug">${item.q}</span><i data-lucide="chevron-down" class="w-5 h-5 text-spa-400 flex-shrink-0 faq-chevron"></i></button><div class="faq-answer px-6"><div class="pb-6 text-spa-500 leading-relaxed border-t border-spa-100 pt-4">${item.a}</div></div>`;
+                c.appendChild(el);
+            });
+            lucide.createIcons();
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const ans = btn.nextElementSibling;
+                    const isOpen = ans.classList.contains('open');
+                    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+                    document.querySelectorAll('.faq-toggle').forEach(b => { b.classList.remove('faq-open'); b.setAttribute('aria-expanded','false'); });
+                    if (!isOpen) { ans.classList.add('open'); btn.classList.add('faq-open'); btn.setAttribute('aria-expanded','true'); }
+                });
+            });
+        }
+
+        // ==========================================
+        // RENDER FOOTER SERVICES
+        // ==========================================
+        function renderFooterServices() {
+            const c = document.getElementById('footer-services');
+            SPA_SERVICES.forEach(s => { const li = document.createElement('li'); li.innerHTML = `<a href="#services" class="hover:text-cream-50 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i>${s.name}</a>`; c.appendChild(li); });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // MODAL
+        // ==========================================
+        const modal = document.getElementById('booking-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const backdrop = document.getElementById('modal-backdrop');
+        const bookingForm = document.getElementById('booking-form');
+
+        function openBookingModal(serviceId) {
+            const s = SPA_SERVICES.find(x => x.id === serviceId);
+            if (!s) return;
+            document.getElementById('service-id').value = s.id;
+            document.getElementById('selected-service-name').textContent = s.name;
+            document.getElementById('selected-service-price').textContent = `${s.price} • ${s.duration}`;
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => { modal.classList.remove('opacity-0','pointer-events-none'); modalPanel.classList.remove('scale-95','opacity-0'); modalPanel.classList.add('scale-100','opacity-100'); });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            modal.classList.add('opacity-0','pointer-events-none');
+            modalPanel.classList.remove('scale-100','opacity-100');
+            modalPanel.classList.add('scale-95','opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); bookingForm.reset(); document.body.style.overflow = ''; }, 300);
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeBookingModal);
+        backdrop.addEventListener('click', closeBookingModal);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeBookingModal(); });
+
+        // ==========================================
+        // FORM SUBMISSION
+        // ==========================================
+        bookingForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const s = SPA_SERVICES.find(x => x.id === document.getElementById('service-id').value);
+            const name = document.getElementById('name').value.trim();
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const notes = document.getElementById('notes').value.trim();
+            let msg = `Hello ${APP_CONFIG.companyName}! 🌿\n\nI'd love to request a booking:\n\n✨ *Service:* ${s.name} (${s.duration})\n💰 *Price:* ${s.price}\n👤 *Name:* ${name}\n📅 *Date:* ${date}\n⏰ *Time:* ${time}\n`;
+            if (notes) msg += `\n📝 *Special Requests:* ${notes}\n`;
+            msg += `\nPlease confirm if this slot is available. Thank you! 🙏`;
+            window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+            closeBookingModal();
+        });
+
+        // ==========================================
+        // NAVBAR SCROLL
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        const scrollProgress = document.getElementById('scroll-progress');
+
+        function handleScroll() {
+            const y = window.scrollY;
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.transform = `scaleX(${Math.min(y/total,1)})`;
+            navbar.classList.toggle('nav-transparent', y <= 80);
+            navbar.classList.toggle('nav-solid', y > 80);
+            const show = y > 600;
+            backToTop.classList.toggle('opacity-0', !show);
+            backToTop.classList.toggle('pointer-events-none', !show);
+            backToTop.classList.toggle('translate-y-4', !show);
+            backToTop.classList.toggle('opacity-100', show);
+            backToTop.classList.toggle('pointer-events-auto', show);
+            backToTop.classList.toggle('translate-y-0', show);
+        }
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileOverlay = document.getElementById('mobile-menu-overlay');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        function openMM() { mobileMenu.classList.add('open'); mobileOverlay.classList.remove('hidden'); mobileBtn.classList.add('menu-open'); document.body.style.overflow = 'hidden'; }
+        function closeMM() { mobileMenu.classList.remove('open'); mobileOverlay.classList.add('hidden'); mobileBtn.classList.remove('menu-open'); document.body.style.overflow = ''; }
+
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.contains('open') ? closeMM() : openMM());
+        document.getElementById('close-mobile-menu').addEventListener('click', closeMM);
+        mobileOverlay.addEventListener('click', closeMM);
+        document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMM));
+
+        // ==========================================
+        // SCROLL REVEAL
+        // ==========================================
+        function setupScrollReveal() {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+            }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+            document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el => obs.observe(el));
+        }
+
+        // ==========================================
+        // COUNTER ANIMATION
+        // ==========================================
+        function animateCounters() {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const t = parseInt(entry.target.dataset.target);
+                        let c = 0; const inc = t / 60;
+                        const timer = setInterval(() => {
+                            c += inc; if (c >= t) { c = t; clearInterval(timer); }
+                            entry.target.textContent = t >= 1000 ? Math.floor(c).toLocaleString() + '+' : Math.floor(c);
+                        }, 25);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.counter-value').forEach(c => obs.observe(c));
+        }
+
+        // ==========================================
+        // AUDIO PLAYER — Opt-In Only, Full Control
+        // ==========================================
+        function setupAudio() {
+            const audio = document.getElementById('spa-audio');
+            const toggleBtn = document.getElementById('audio-toggle');
+            const iconOff = document.getElementById('audio-icon-off');
+            const iconOn = document.getElementById('audio-icon-on');
+            const panel = document.getElementById('audio-panel');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumeLabel = document.getElementById('volume-label');
+
+            let isPlaying = false;
+            let panelOpen = false;
+            audio.volume = 0.25;
+
+            // Smooth volume fade helper
+            function fadeVolume(target, duration = 600) {
+                const start = audio.volume;
+                const diff = target - start;
+                const steps = 30;
+                const stepTime = duration / steps;
+                let step = 0;
+                const interval = setInterval(() => {
+                    step++;
+                    audio.volume = Math.max(0, Math.min(1, start + (diff * (step / steps))));
+                    if (step >= steps) { audio.volume = target; clearInterval(interval); }
+                }, stepTime);
+            }
+
+            function updateUI() {
+                if (isPlaying) {
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+                    toggleBtn.classList.add('is-playing');
+                } else {
+                    iconOff.classList.remove('hidden');
+                    iconOn.classList.add('hidden');
+                    toggleBtn.classList.remove('is-playing');
+                }
+            }
+
+            function showPanel() {
+                panelOpen = true;
+                panel.classList.remove('opacity-0', 'scale-95', 'pointer-events-none', 'max-w-0', 'max-h-0');
+                panel.classList.add('opacity-100', 'scale-100', 'pointer-events-auto', 'max-w-xs', 'max-h-40');
+            }
+
+            function hidePanel() {
+                panelOpen = false;
+                panel.classList.add('opacity-0', 'scale-95', 'pointer-events-none', 'max-w-0', 'max-h-0');
+                panel.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto', 'max-w-xs', 'max-h-40');
+            }
+
+            // Toggle play / pause
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isPlaying) {
+                    // Fade out then pause
+                    const currentVol = audio.volume;
+                    fadeVolume(0, 400);
+                    setTimeout(() => { audio.pause(); audio.volume = currentVol; isPlaying = false; updateUI(); hidePanel(); }, 420);
+                } else {
+                    // Start playing with fade in
+                    const targetVol = volumeSlider.value / 100;
+                    audio.volume = 0;
+                    audio.play().then(() => {
+                        fadeVolume(targetVol, 800);
+                        isPlaying = true;
+                        updateUI();
+                        showPanel();
+                        // Auto-hide panel after 4 seconds
+                        setTimeout(() => { if (panelOpen) hidePanel(); }, 4000);
+                    }).catch(() => {});
+                }
+            });
+
+            // Volume slider
+            volumeSlider.addEventListener('input', () => {
+                const v = volumeSlider.value / 100;
+                audio.volume = v;
+                volumeLabel.textContent = volumeSlider.value + '%';
+            });
+
+            // Show panel on hover when playing
+            toggleBtn.addEventListener('mouseenter', () => { if (isPlaying) showPanel(); });
+            document.getElementById('audio-player-widget').addEventListener('mouseleave', () => { if (panelOpen) setTimeout(() => hidePanel(), 300); });
+
+            // Close panel on outside click
+            document.addEventListener('click', (e) => {
+                if (panelOpen && !document.getElementById('audio-player-widget').contains(e.target)) hidePanel();
+            });
+
+            // NO autoplay — fully opt-in only
+        }
+
+        // ==========================================
+        // SMOOTH ANCHOR SCROLLING
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
+            });
+        });
+
+        // ==========================================
+        // INIT ALL
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            renderFAQ();
+            renderFooterServices();
+            setupScrollReveal();
+            animateCounters();
+            setupAudio();
+            const waUrl = `https://wa.me/${APP_CONFIG.whatsappNumber}`;
+            document.getElementById('floating-wa').href = waUrl;
+            document.getElementById('cta-whatsapp').href = waUrl;
+            handleScroll();
+        });
+    </script>
+</body>
+</html>
